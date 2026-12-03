@@ -234,9 +234,9 @@ const setScene = name => {
   }
 };
 
-const buildSnow = box => {
+const buildSnow = (box, n) => {
   const frag = doc.createDocumentFragment();
-  for (let i = 0; i < 44; i++) {
+  for (let i = 0; i < n; i++) {
     const f = doc.createElement('i');
     f.className = 'flake';
     const size = 2 + Math.random() * 4;
@@ -264,7 +264,8 @@ const Temp = (() => {
     const step = now => {
       const k = clamp((now - t0) / ms, 0, 1);
       shown = lerp(from, target, ease(k));
-      out.textContent = fmt(shown);
+      const txt = fmt(shown);
+      if (out.textContent !== txt) out.textContent = txt;
       if (k < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
@@ -1484,6 +1485,7 @@ const Overlay = (() => {
     el.style.setProperty('--ox', `${r.left + r.width / 2}px`);
     el.style.setProperty('--oy', `${r.top + r.height / 2}px`);
     layer.classList.add('open');
+    root.classList.add('ov');
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
     if (hooks[name].onOpen) hooks[name].onOpen();
   };
@@ -1494,6 +1496,7 @@ const Overlay = (() => {
     current = null;
     popups[name].classList.remove('show');
     layer.classList.remove('open');
+    root.classList.remove('ov');
     if (hooks[name].onClose) hooks[name].onClose();
     if (activeGift) {
       const g = activeGift;
@@ -1568,7 +1571,7 @@ const Santa = (() => {
   const NS = 'http://www.w3.org/2000/svg';
 
   const drop = (cx, cy) => {
-    if (!dust || dust.childElementCount > 40) return;
+    if (!dust || dust.childElementCount > 12) return;
     const g = doc.createElementNS(NS, 'g');
     const size = 6 + Math.random() * 9;
     const u = doc.createElementNS(NS, 'use');
@@ -1578,7 +1581,6 @@ const Santa = (() => {
     u.setAttribute('width', size.toFixed(1));
     u.setAttribute('height', size.toFixed(1));
     g.style.color = Math.random() < 0.3 ? '#fff6cf' : '#f0d48a';
-    g.style.filter = 'drop-shadow(0 0 3px #f0d48a) drop-shadow(0 0 6px #f0d48a)';
     g.style.pointerEvents = 'none';
     g.appendChild(u);
     dust.appendChild(g);
@@ -1644,9 +1646,9 @@ const Santa = (() => {
         dropped = true;
         if (cfg.opening[1]) Dialog.say([cfg.opening[1]], { hold: 0 });
       }
-      const k = Math.random() < 0.45 ? 2 : 1;
+      const k = 1;
       for (let i = 0; i < k; i++) drop(cx, y + 30);
-    }, 130);
+    }, 240);
     anim.onfinish = () => {
       clearInterval(beat);
       clearInterval(dustBeat);
@@ -1658,8 +1660,8 @@ const Santa = (() => {
   return { start() { if (!reduce) plan(1500); } };
 })();
 
-buildSnow($('#snow'));
-buildSnow($('#splash-snow'));
+buildSnow($('#snow'), 24);
+buildSnow($('#splash-snow'), 14);
 setClock();
 syncWind();
 
