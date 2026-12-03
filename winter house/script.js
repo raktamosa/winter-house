@@ -1504,10 +1504,18 @@ const Overlay = (() => {
       setTimeout(() => g.classList.remove('opening'), 250);
     }
   };
-
-  layer.addEventListener('pointerdown', e => { downOnBackdrop = isBackdrop(e.target); });
+  $$('.popup-close', layer).forEach(b => b.addEventListener('click', () => {
+    Sound.tap();
+    close();
+  }));
+  const canDismiss = e => {
+    if (current !== 'phone') return true;
+    const r = $('#phone').getBoundingClientRect();
+    return e.clientY >= r.top && e.clientY <= r.bottom && (e.clientX < r.left || e.clientX > r.right);
+  };
+  layer.addEventListener('pointerdown', e => { downOnBackdrop = isBackdrop(e.target) && canDismiss(e); });
   layer.addEventListener('pointerup', e => {
-    if (downOnBackdrop && isBackdrop(e.target)) close();
+    if (downOnBackdrop && isBackdrop(e.target) && canDismiss(e)) close();
     downOnBackdrop = false;
   });
 
@@ -1673,6 +1681,7 @@ splashBtn.textContent = cfg.welcomeButton;
 splashBtn.addEventListener('click', () => {
   if (!root.classList.contains('pre')) return;
   Sound.enable();
+  Music.start();
   splash.classList.add('leaving');
   root.classList.remove('pre');
   syncWind();

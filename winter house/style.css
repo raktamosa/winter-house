@@ -534,3 +534,9 @@ html.pre .app,html.pre .app *,html.pre .app *::before,html.pre .app *::after{ani
 .scene-room:not([data-level="0"]) .bulb-halo{animation:none;opacity:.5}
 .scene-room:not([data-level="0"]) .bulb-halo:nth-child(4n+1){animation:twinkle 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
 .app[data-scene="landing"] .scene-room,.app[data-scene="landing"] .scene-room *,.app[data-scene="landing"] .scene-room *::before,.app[data-scene="landing"] .scene-room *::after,.app[data-scene="room"] .scene-landing *,.app[data-scene="room"] .scene-landing *::before,.app[data-scene="room"] .scene-landing *::after,html.ov .app *,html.ov .app *::before,html.ov .app *::after{animation-play-state:paused!important}
+
+.music-card,.frame-wrap{position:relative}
+.popup-close{position:absolute;top:-14px;right:-14px;z-index:5;width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#fffaf1,#f6e8cf);border:2px solid #dcbc72;color:#8c0b1d;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(20,4,8,.4);transition:transform .15s ease}
+.popup-close::after{content:"";position:absolute;inset:-8px}
+.popup-close svg{width:18px;height:18px}
+.popup-close:active{transform:scale(.88)}
