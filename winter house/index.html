@@ -36,8 +36,9 @@
 <div id="content" hidden>
 <p data-last-gift-dialog>kado ini terakhir aja yaa</p>
 <p data-intro-dialog>dingin banget yaa, nyalain api pakai kayu itu deh</p>
+<p data-first-log-dialog>masih kurang hangat, kayunya kurang satu lagi deh</p>
+<p data-second-log-dialog>nah udah hangat sekarang, buka kado yang di pohon natal nya yuk</p>
 <p data-welcome-title>merry christmas!!</p>
-<p data-welcome-text>selamat datang sayang</p>
 <p data-welcome-button>mulai</p>
 <p data-character data-name="udeputi" data-src="picture/karakter.png"></p>
 <ul data-opening-dialogs>
@@ -57,13 +58,15 @@
 <p data-music-volume>70</p>
 <ol data-playlist>
 <li data-src="music/jingle bell.mp3" data-title="jingle bell" data-artist="Winter Sessions" data-color-a="#8f3b3f" data-color-b="#d9a45b" data-cover="cover/lagu-1.jpg"></li>
-<li data-src="music/green day.mp3" data-title="last night on earth" data-artist="green day" data-color-a="#3d5a80" data-color-b="#98c1d9" data-cover="cover/lagu-2.jpg"></li>
+<!-- <li data-src="music/green day.mp3" data-title="last night on earth" data-artist="green day" data-color-a="#3d5a80" data-color-b="#98c1d9" data-cover="cover/lagu-2.jpg"></li>
 <li data-src="music/wave to earth.mp3" data-title="seasons" data-artist="wave to earth" data-color-a="#5b7a50" data-color-b="#e8c872" data-cover="cover/lagu-3.jpg"></li>
-<li data-src="music/mrs magic.mp3" data-title="mrs magic" data-artist="strawberry guy" data-color-a="#7b4a6a" data-color-b="#e9b9a0" data-cover="cover/lagu-4.jpg"></li>
+<li data-src="music/mrs magic.mp3" data-title="mrs magic" data-artist="strawberry guy" data-color-a="#7b4a6a" data-color-b="#e9b9a0" data-cover="cover/lagu-4.jpg"></li> -->
 </ol>
-<ul data-frame-photos>
-<li data-src="picture/solev.jpeg" data-caption="Hari pertama kita jalan bareng"></li>
-</ul>
+<div data-doll-letter data-title="Dari aku" data-label="buka">
+<p>Boneka ini aku titipkan buat nemenin kamu waktu aku lagi nggak ada di dekat kamu.</p>
+<p>Peluk dia kalau kamu lagi capek, atau kalau malam terasa terlalu dingin.</p>
+<p>Terima kasih sudah jadi bagian paling hangat di tahun ini. Selamat Natal.</p>
+</div>
 <ul data-gallery-photos>
 <li data-src="picture/couple 1.jfif"></li>
 <li data-src="picture/couple 2.jfif"></li>
@@ -811,7 +814,7 @@
 <div class="gift gift-decor" style="--x:338;--y:606;--w:34;--h:30;--wx:618;--wy:360;--ww:38;--wh:28;--box:#fbf7ef;--rib:#e6cf98"><i class="gift-body"></i><i class="gift-lid"></i></div>
 <div class="gift gift-decor" style="--x:366;--y:614;--w:26;--h:30;--wx:662;--wy:356;--ww:32;--wh:34;--box:#d6b46f;--rib:#b5122b"><i class="gift-body"></i><i class="gift-lid"></i></div>
 <button class="gift gift-open" data-gift="music" type="button" aria-label="Kado musik" style="--x:236;--y:656;--w:50;--h:40;--wx:534;--wy:384;--ww:56;--wh:44;--box:#a50f24;--rib:#dcbc72;--wd:0s"><i class="gift-body"></i><i class="gift-lid"></i></button>
-<button class="gift gift-open" data-gift="frame" type="button" aria-label="Kado foto" style="--x:292;--y:658;--w:48;--h:38;--wx:604;--wy:386;--ww:52;--wh:42;--box:#fbf7ef;--rib:#b5122b;--wd:.9s"><i class="gift-body"></i><i class="gift-lid"></i></button>
+<button class="gift gift-open" data-gift="doll" type="button" aria-label="Kado boneka" style="--x:292;--y:658;--w:48;--h:38;--wx:604;--wy:386;--ww:52;--wh:42;--box:#fbf7ef;--rib:#b5122b;--wd:.9s"><i class="gift-body"></i><i class="gift-lid"></i></button>
 <button class="gift gift-open" data-gift="phone" type="button" aria-label="Kado HP" style="--x:346;--y:656;--w:48;--h:40;--wx:668;--wy:384;--ww:58;--wh:44;--box:#fbf7ef;--rib:#dcbc72;--wd:1.8s"><i class="gift-body"></i><i class="gift-lid"></i></button>
 
 </div>
@@ -857,13 +860,71 @@
 </div>
 </div>
 
-<div class="popup popup-frame" id="popup-frame">
-<div class="frame-wrap">
+<div class="popup popup-doll" id="popup-doll">
+<div class="doll-wrap">
 <button class="popup-close" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
-<div class="frame"><div class="frame-mat">
-<div class="frame-viewport" id="frame-viewport"><div class="frame-track" id="frame-track"></div></div>
-<div class="frame-caption" id="frame-caption"></div>
-</div></div>
+<div class="doll-card" id="doll-card" data-open="false">
+<svg class="doll-art" viewBox="0 0 220 260">
+<defs>
+<clipPath id="doll-clip-band"><path d="M62 138Q110 164 158 138L154 158Q110 184 66 158Z"/></clipPath>
+<clipPath id="doll-clip-tail"><path d="M126 160L152 156L158 206L132 212Z"/></clipPath>
+</defs>
+<ellipse cx="110" cy="248" rx="64" ry="8" fill="#3a0b11" opacity=".12"/>
+<ellipse cx="68" cy="226" rx="27" ry="20" fill="#a8703e"/>
+<ellipse cx="152" cy="226" rx="27" ry="20" fill="#a8703e"/>
+<ellipse cx="68" cy="231" rx="13" ry="9" fill="#d9ae82"/>
+<ellipse cx="152" cy="231" rx="13" ry="9" fill="#d9ae82"/>
+<ellipse cx="110" cy="176" rx="56" ry="60" fill="#a8703e"/>
+<ellipse cx="110" cy="188" rx="36" ry="42" fill="#d9ae82"/>
+<ellipse cx="66" cy="172" rx="15" ry="32" transform="rotate(-20 66 172)" fill="#9a6335"/>
+<ellipse cx="154" cy="172" rx="15" ry="32" transform="rotate(20 154 172)" fill="#9a6335"/>
+<circle cx="58" cy="66" r="19" fill="#a8703e"/>
+<circle cx="162" cy="66" r="19" fill="#a8703e"/>
+<circle cx="55" cy="68" r="10" fill="#d9ae82"/>
+<circle cx="165" cy="68" r="10" fill="#d9ae82"/>
+<circle cx="110" cy="92" r="50" fill="#a8703e"/>
+<ellipse cx="110" cy="112" rx="21" ry="16" fill="#d9ae82"/>
+<circle cx="76" cy="108" r="7" fill="#e88a7a" opacity=".45"/>
+<circle cx="144" cy="108" r="7" fill="#e88a7a" opacity=".45"/>
+<circle cx="90" cy="94" r="5" fill="#2a1a14"/>
+<circle cx="130" cy="94" r="5" fill="#2a1a14"/>
+<circle cx="91.6" cy="92.2" r="1.6" fill="#fff"/>
+<circle cx="131.6" cy="92.2" r="1.6" fill="#fff"/>
+<ellipse cx="110" cy="104" rx="7" ry="5" fill="#3a2218"/>
+<path d="M110 108V114M110 114Q104 120 98 116M110 114Q116 120 122 116" fill="none" stroke="#3a2218" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126 160L152 156L158 206L132 212Z" fill="#1d4f36"/>
+<g clip-path="url(#doll-clip-tail)" stroke="#c8102e" stroke-width="6"><path d="M120 178L162 172"/><path d="M122 194L166 188"/></g>
+<path d="M62 138Q110 164 158 138L154 158Q110 184 66 158Z" fill="#1d4f36"/>
+<g clip-path="url(#doll-clip-band)" stroke="#c8102e" stroke-width="6"><path d="M80 141.9L83 173.9" /><path d="M98 146.2L101 178.2" /><path d="M116 146.8L119 178.8" /><path d="M134 143.8L137 175.8" /><path d="M152 137.0L155 169.0" /></g>
+<path d="M62 68C60 36 86 14 116 16C144 18 156 42 158 68Z" fill="#c8102e"/>
+<path d="M112 18C136 0 176 8 178 46C168 32 150 28 130 36Z" fill="#b00e28"/>
+<path d="M84 46C88 34 98 26 110 24" fill="none" stroke="#ff6b7e" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+<rect x="56" y="60" width="108" height="24" rx="12" fill="#fbf7ef" stroke="#eadfc8" stroke-width="1.5"/>
+<circle cx="178" cy="50" r="10" fill="#fbf7ef" stroke="#eadfc8" stroke-width="1.5"/>
+<g class="doll-envelope" id="doll-envelope" role="button" tabindex="0" aria-label="Surat">
+<rect x="64" y="152" width="92" height="76" fill="transparent"/>
+<g transform="rotate(-5 110 190)">
+<rect x="76" y="164" width="68" height="52" rx="4" fill="#fbf7ef" stroke="#d3c19a" stroke-width="1.6"/>
+<path d="M77 166L110 190L143 166" fill="#f1e5c8" stroke="#d3c19a" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M110 197C103 191 104 184 108 184C109.5 184 110 185.5 110 186C110 185.5 110.5 184 112 184C116 184 117 191 110 197Z" fill="#c8102e"/>
+<rect x="92" y="199" width="36" height="14" rx="7" fill="#c8102e"/>
+<text id="doll-label" class="doll-label" x="110" y="209" text-anchor="middle"></text>
+</g>
+<circle cx="80" cy="210" r="10" fill="#a8703e"/>
+<circle cx="140" cy="210" r="10" fill="#a8703e"/>
+</g>
+<use class="d-gspark d-gold" style="--sl:-.4s;--gd:2.6s" href="#decor-sparkle" x="14" y="52" width="16" height="16"/>
+<use class="d-gspark d-gold" style="--sl:-1.2s;--gd:3s" href="#decor-sparkle" x="192" y="104" width="14" height="14"/>
+<use class="d-gspark d-gold" style="--sl:-.8s;--gd:2.3s" href="#decor-sparkle" x="20" y="150" width="12" height="12"/>
+<use class="d-gspark d-gold" style="--sl:-1.8s;--gd:2.8s" href="#decor-sparkle" x="196" y="20" width="12" height="12"/>
+<use class="d-gspark d-gold" style="--sl:-2.2s;--gd:3.2s" href="#decor-sparkle" x="180" y="190" width="16" height="16"/>
+</svg>
+<div class="doll-paper scrollable" id="doll-paper">
+<h3 id="doll-title"></h3>
+<div id="doll-text"></div>
+</div>
+<button class="doll-paper-close" id="doll-paper-close" type="button" aria-label="Tutup surat"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
 </div>
 </div>
 
@@ -969,6 +1030,7 @@
 <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
 <svg viewBox="0 0 16 12"><path d="M8 11.4L5.6 8.8a3.4 3.4 0 0 1 4.8 0zM2.6 6.2a7.6 7.6 0 0 1 10.8 0L12 7.6a5.6 5.6 0 0 0-8 0zM0.4 3.8a10.8 10.8 0 0 1 15.2 0L14.2 5.2a8.8 8.8 0 0 0-12.4 0z"/></svg>
 <svg viewBox="0 0 27 12"><rect x="0.6" y="0.6" width="22.8" height="10.8" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2.2"/><rect x="24.6" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".5"/></svg>
+<button class="popup-close status-close" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 </span>
 </div>
 <i class="island"></i>
@@ -993,7 +1055,6 @@
 <svg class="splash-spark d-gspark" style="left:26px;bottom:24px;width:16px;height:16px;--gd:2.2s;--sl:-.6s;--gs:1" aria-hidden="true"><use href="#decor-sparkle" width="100%" height="100%"/></svg>
 <svg class="splash-spark d-gspark" style="right:24px;bottom:30px;width:22px;height:22px;--gd:2.8s;--sl:-1.6s;--gs:1" aria-hidden="true"><use href="#decor-sparkle" width="100%" height="100%"/></svg>
 <h1 class="splash-title" id="splash-title"></h1>
-<p class="splash-text" id="splash-text"></p>
 <button class="splash-btn" id="splash-btn" type="button"></button>
 </div>
 </div>

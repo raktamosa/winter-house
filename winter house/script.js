@@ -34,6 +34,8 @@ const content = $('#content');
 const read = sel => ($(sel, content)?.textContent || '').trim();
 const cfg = {
   intro: read('[data-intro-dialog]'),
+  firstLog: read('[data-first-log-dialog]'),
+  secondLog: read('[data-second-log-dialog]'),
   lastGift: read('[data-last-gift-dialog]'),
   sweet: $$('[data-sweet-dialogs] li', content).map(li => li.textContent.trim()).filter(Boolean),
   tempStart: Number($('[data-temperature]', content).dataset.start),
@@ -43,13 +45,15 @@ const cfg = {
   telegram: $('[data-telegram]', content).dataset.username,
   volume: Number(read('[data-music-volume]')),
   welcomeTitle: read('[data-welcome-title]'),
-  welcomeText: read('[data-welcome-text]'),
   welcomeButton: read('[data-welcome-button]'),
   character: $('[data-character]', content).dataset.src,
   characterName: $('[data-character]', content).dataset.name,
   opening: $$('[data-opening-dialogs] li', content).map(li => li.textContent.trim()).filter(Boolean),
   songs: $$('[data-playlist] li', content).map(li => ({ ...li.dataset })),
-  frame: $$('[data-frame-photos] li', content).map(li => ({ src: li.dataset.src, caption: li.dataset.caption || '' })),
+  letter: (() => {
+    const el = $('[data-doll-letter]', content);
+    return { title: el.dataset.title, label: el.dataset.label, paragraphs: $$('p', el).map(p => p.textContent.trim()) };
+  })(),
   gallery: $$('[data-gallery-photos] li', content).map(li => ({ src: li.dataset.src })),
   notes: $$('[data-notes] article', content).map(a => ({
     title: a.dataset.title,
@@ -472,6 +476,8 @@ const Fire = (() => {
     const burning = $$('.fire-log')[lvl - 1];
     if (burning) burning.classList.add('in');
     syncWind();
+    if (lvl === 1 && cfg.firstLog) Dialog.say([cfg.firstLog], { hold: 3400 });
+    if (lvl === 2 && cfg.secondLog) Dialog.say([cfg.secondLog], { hold: 4200 });
     if (lvl >= 2) Music.start();
   };
 
@@ -815,19 +821,45 @@ const Music = (() => {
   };
 })();
 
-const Frame = (() => {
-  const track = $('#frame-track');
-  const caption = $('#frame-caption');
-  const p = cfg.frame[0];
-  if (p) {
-    const slide = doc.createElement('figure');
-    slide.className = 'frame-slide';
-    slide.appendChild(fallbackNode(0));
-    appendImage(slide, p.src);
-    track.appendChild(slide);
-    caption.textContent = p.caption;
-  }
-  return {};
+const Doll = (() => {
+  const card = $('#doll-card');
+  const paper = $('#doll-paper');
+  const title = $('#doll-title');
+  const text = $('#doll-text');
+  const envelope = $('#doll-envelope');
+  title.textContent = cfg.letter.title;
+  $('#doll-label').textContent = cfg.letter.label;
+  cfg.letter.paragraphs.forEach(t => {
+    const p = doc.createElement('p');
+    p.textContent = t;
+    text.appendChild(p);
+  });
+  const open = () => {
+    if (card.dataset.open === 'true') return;
+    card.dataset.open = 'true';
+    paper.scrollTop = 0;
+    Sound.pop();
+    Sound.chime();
+  };
+  const fold = () => {
+    if (card.dataset.open !== 'true') return;
+    card.dataset.open = 'false';
+    Sound.tap();
+  };
+  envelope.addEventListener('click', open);
+  envelope.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      open();
+    }
+  });
+  $('#doll-paper-close').addEventListener('click', fold);
+  return {
+    reset() {
+      card.dataset.open = 'false';
+      paper.scrollTop = 0;
+    }
+  };
 })();
 
 const Gallery = (() => {
@@ -1460,10 +1492,12 @@ const Phone = (() => {
 
 const Overlay = (() => {
   const layer = $('#overlay');
-  const popups = { music: $('#popup-music'), frame: $('#popup-frame'), phone: $('#popup-phone') };
+  const popups = { music: $('#popup-music'), doll: $('#popup-doll'), phone: $('#popup-phone') };
   const hooks = {
     music: { onOpen: () => Music.onOpen() },
-    frame: {},
+    doll: {
+      onClose: () => { setTimeout(Doll.reset, 500); }
+    },
     phone: {
       onOpen: () => { Phone.reset(); },
       onClose: () => { setTimeout(Phone.reset, 500); }
@@ -1524,7 +1558,7 @@ const Overlay = (() => {
 
 const openedGifts = new Set();
 const phoneGift = $('.gift-open[data-gift="phone"]');
-const phoneReady = () => openedGifts.has('music') && openedGifts.has('frame');
+const phoneReady = () => openedGifts.has('music') && openedGifts.has('doll');
 const syncPhoneLock = () => phoneGift.classList.toggle('locked', !phoneReady());
 syncPhoneLock();
 
@@ -1676,7 +1710,6 @@ syncWind();
 const splash = $('#splash');
 const splashBtn = $('#splash-btn');
 $('#splash-title').textContent = cfg.welcomeTitle;
-$('#splash-text').textContent = cfg.welcomeText;
 splashBtn.textContent = cfg.welcomeButton;
 splashBtn.addEventListener('click', () => {
   if (!root.classList.contains('pre')) return;
