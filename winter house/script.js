@@ -358,7 +358,9 @@ const Dialog = (() => {
       clearTimeout(nextTimer);
       next();
     } else {
+      const onEnd = opts.onEnd;
       hide();
+      if (onEnd) onEnd();
     }
     return true;
   };
@@ -367,7 +369,6 @@ const Dialog = (() => {
 })();
 
 const Shift = (() => {
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ghosts = new Set();
   const clear = () => {
     ghosts.forEach(g => g.remove());
@@ -402,7 +403,7 @@ const Shift = (() => {
     });
   };
   const snap = () => {
-    if (reduce || state.scene !== 'room') return;
+    if (state.scene !== 'room') return;
     const g = room.cloneNode(true);
     g.removeAttribute('id');
     $$('[id]', g).forEach(n => n.removeAttribute('id'));
@@ -1584,7 +1585,45 @@ $$('.gift-open').forEach(g => {
   });
 });
 
+const Opening = (() => {
+  const needSecond = !!cfg.opening[1];
+  let firstDone = !cfg.opening[0];
+  let secondDone = !needSecond;
+  let secondShown = false;
+  let dropped = false;
+
+  const showSecond = () => {
+    if (secondShown || !needSecond) return;
+    secondShown = true;
+    firstDone = true;
+    Dialog.say([cfg.opening[1]], { hold: 0, onEnd: () => { secondDone = true; } });
+  };
+
+  return {
+    ready: () => firstDone && secondDone,
+    start() {
+      if (state.scene !== 'landing' || !cfg.opening[0]) return;
+      Dialog.say([cfg.opening[0]], {
+        hold: 0,
+        onEnd: () => {
+          firstDone = true;
+          if (dropped) showSecond();
+        }
+      });
+    },
+    drop() {
+      if (dropped) return;
+      dropped = true;
+      if (root.classList.contains('wide') || firstDone) showSecond();
+    }
+  };
+})();
+
 $('.door-hit').addEventListener('click', () => {
+  if (!Opening.ready()) {
+    if (Dialog.advance()) Sound.tap();
+    return;
+  }
   Sound.tap();
   setScene('room');
 });
@@ -1603,7 +1642,6 @@ $('#btn-exit').addEventListener('click', () => {
 
 const Santa = (() => {
   const el = $('#santa');
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let anim = null;
   let beat = 0;
   let timer = 0;
@@ -1686,7 +1724,7 @@ const Santa = (() => {
       if (Math.abs(cx + 40 - 200) > 230) return;
       if (!dropped) {
         dropped = true;
-        if (cfg.opening[1]) Dialog.say([cfg.opening[1]], { hold: 0 });
+        Opening.drop();
       }
       const k = 1;
       for (let i = 0; i < k; i++) drop(cx, y + 30);
@@ -1699,7 +1737,7 @@ const Santa = (() => {
     };
   };
 
-  return { start() { if (!reduce) plan(1500); } };
+  return { start() { plan(1500); } };
 })();
 
 buildSnow($('#snow'), 24);
@@ -1719,9 +1757,7 @@ splashBtn.addEventListener('click', () => {
   root.classList.remove('pre');
   syncWind();
   Santa.start();
-  setTimeout(() => {
-    if (state.scene === 'landing' && cfg.opening[0]) Dialog.say([cfg.opening[0]], { hold: 0 });
-  }, 1000);
+  setTimeout(() => Opening.start(), 1000);
   setTimeout(() => splash.remove(), 1000);
 });
 })();
